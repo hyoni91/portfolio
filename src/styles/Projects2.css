@@ -1,10 +1,111 @@
+#projects {
+    flex-direction: column;
+    padding: 72px 5%;
+}
+
+#projects h2 {
+    font: 400 clamp(1.4rem, 3vw, 2rem) 'Danjo-bold-Regular', sans-serif;
+    text-shadow: 2px 2px 1px whitesmoke;
+    color: black;
+    margin: 0;
+}
+
+#projects .pro-grid, #projects .live-grid { width: min(100%, 1120px); }
+#projects .live-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 24px 0 72px;
+}
+
+.live-grid button {
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    color: #101010;
+    box-shadow: 0 7px 10px #0003;
+    transition: transform .3s;
+}
+
+.live-grid button:is(:hover, :focus-visible) { transform: scale(1.035); }
+.game-cover { width: 100%; height: 100%; object-fit: cover; }
+.monitor {
+    width: 53%;
+    margin-top: -6%;
+    position: relative;
+    background: #bbb;
+    border-radius: 1.5cqw;
+    padding-bottom: 3cqw;
+    box-shadow: 0 2cqw 4cqw #0004;
+}
+.monitor img {
+    display: block;
+    width: 100%;
+    border: 1.7cqw solid #171717;
+    border-radius: 1.5cqw 1.5cqw 0 0;
+}
+.monitor::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 32%;
+    width: 36%;
+    height: 7cqw;
+    background: linear-gradient(#666, #eee 80%, #999);
+    clip-path: polygon(30% 0,70% 0,77% 80%,100% 92%,100% 100%,0 100%,0 92%,23% 80%);
+}
+.cover-title {
+    width: 29%;
+    text-align: left;
+    text-transform: uppercase;
+    font: 900 4.15cqw/1.05 'Noto Sans JP', sans-serif;
+}
+.cover-title small {
+    display: block;
+    margin-bottom: 1.6cqw;
+    font-size: 2.6cqw;
+    line-height: 1.4;
+}
+.featured-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #0009;
+    display: grid;
+    place-items: center;
+}
+.featured-detail {
+    position: relative;
+    width: min(90vw, 600px);
+    max-height: 88dvh;
+    overflow: auto;
+    padding: 24px;
+    background: white;
+    border-radius: 10px;
+    font: 1rem/1.8 'Noto Sans JP', sans-serif;
+}
+.featured-detail img { width: 100%; margin-bottom: 20px; }
+.featured-detail a { display: block; color: #15534c; margin-top: 16px; }
+.featured-detail button { border: none; background: white; padding: 0; }
+.featured-close { position: absolute; top: 6px; right: 6px; width: 42px; border-radius: 50%; font: 26px/42px sans-serif; }
+@media (max-width: 740px) {
+    #projects .live-grid, #projects .pro-grid { grid-template-columns: 1fr; }
+}
+
 .pro-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(220px, 1fr));
     grid-template-rows: auto;
     gap: 25px;
-    margin: auto;
-    padding: 50px;
+    margin: 0;
+    padding: 24px 0;
     justify-content: center;
     align-items: center;
     font-weight: 600;
@@ -12,7 +113,10 @@
 }
 
 
-.pro-grid > div {
+.pro-grid > button {
+    border: none;
+    padding: 0;
+    cursor: pointer;
     position: relative;
     background-color: white;
     font-size: 0.7rem;
@@ -24,7 +128,7 @@
     transition: transform 0.3s ease;
 }
 
-.pro-grid > div:hover {
+.pro-grid > button:hover {
     transform: scale(1.05);
 }
 
@@ -35,7 +139,7 @@
     transition: opacity 0.3s ease;
 }
 
-.pro-grid > div > div {
+.pro-grid > button > span {
     position: absolute;
     top: 0;
     left: 0;
@@ -52,11 +156,11 @@
     transition: opacity 0.4s ease;
 }
 
-.pro-grid > div:hover > div {
+.pro-grid > button:is(:hover, :focus-visible) > span {
     opacity: 1;
 }
 
-.pro-grid > div > div > span {
+.pro-grid > button > span > span {
     font-size: 1.9em;
     font-weight: 600;
     border: 1px solid white;
@@ -64,7 +168,7 @@
 
 }
 
-.pro-grid > div > div > p {
+.pro-grid > button > span > small {
     font-size: 1.2em;
     margin-top: 20px;
 }

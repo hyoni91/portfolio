@@ -23,19 +23,16 @@ const IntroModal = ({intro,setIntro,project})=>{
 
             </div>
         </>,
-        url : 'https://newbookstore-omega.vercel.app/'
 
     }
     
 
     const project2 = {
-        name : 'FALLING CATCHER',
+        name : 'Falling Star Catcher',
         content : 
         <>
              <div>
-             本プロジェクトは、落下する物体をキャッチするゲームです。
-            プレイヤーは、画面上部から落下してくる物体がキャッチゾーンに到達する前にキャッチすることを目指します。
-            制限時間は1分、MISSが10回以上だとゲームオーバーになります。
+             アイテムが判定ゾーンに重なったらスペースキーを押します。タイミングによって Perfect、Good、Miss のいずれかが表示されます。
             
             </div>
         </>,
@@ -43,14 +40,13 @@ const IntroModal = ({intro,setIntro,project})=>{
             <div className="detail">
                  <h6>Technical Skills</h6>
                 <img src="https://img.shields.io/badge/Typescript-F7DF1E?style=for-the-badge&logo=Typescript&logoColor=white" />
-                <img src="https://img.shields.io/badge/Nextjs-61DAFB?style=for-the-badge&logo=Nextjs&logoColor=white" /><br/>
+                <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=React&logoColor=white" /><br/>
                 <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=CSS3&logoColor=white" />
                 <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=HTML5&logoColor=white" />
                 <img src="https://img.shields.io/badge/Github-181717?style=for-the-badge&logo=Github&logoColor=white"/><br/>
 
             </div>
             ,
-       url : 'https://hyoni91.github.io/falling-catcher-game/'
 
         
     }
@@ -85,7 +81,6 @@ const IntroModal = ({intro,setIntro,project})=>{
                 <img src="https://img.shields.io/badge/Github-181717?style=for-the-badge&logo=Github&logoColor=white"/>
             </div>
         </>,
-        url : ''
 
     }
 
@@ -117,7 +112,6 @@ const IntroModal = ({intro,setIntro,project})=>{
                 <img src="https://img.shields.io/badge/Github-181717?style=for-the-badge&logo=Github&logoColor=white"/>
             </div>
         </>,
-        url : ''
 
     }
 
@@ -151,7 +145,6 @@ const IntroModal = ({intro,setIntro,project})=>{
                 <img src="https://img.shields.io/badge/Github-181717?style=for-the-badge&logo=Github&logoColor=white"/>
             </div>
         </>,
-        url : ''
 
     }
     const project6 = {
@@ -174,7 +167,6 @@ const IntroModal = ({intro,setIntro,project})=>{
                 <img src="https://img.shields.io/badge/Github-181717?style=for-the-badge&logo=Github&logoColor=white"/>
             </div>
                 </>,
-        url : 'https://hyoni91.github.io/TodoList/'
     }
 
     // }
@@ -212,18 +204,6 @@ const IntroModal = ({intro,setIntro,project})=>{
             </div>
             <div className="second">
                 <p>{intro.detail}</p>
-            </div>
-            <div className="link-div">
-            <i className="bi bi-link-45deg" />
-                {
-                    intro.url === ''?
-                    <a className="url-null" onClick={()=>{alert('大変申し訳ありませんが、準備中です。')}}>{intro.name}サイト</a>
-                    :
-                    <a href={intro.url} target='_blank' rel="noopener noreferrer">
-                    {intro.name}サイト
-                    </a>
-                }
-               
             </div>
         </div>
     </>

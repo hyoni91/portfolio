@@ -9,7 +9,7 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import emailjs from '@emailjs/browser';
 import Aboutme from './Aboutme';
-import projects from './utils/projects';
+import { liveProjects, archivedProjects } from './utils/projects';
 
 
 
@@ -97,9 +97,7 @@ function App() {
 
 
    const [modalOpen, setModalOpen] = useState(false)
-   const showModal = () => {
-     setModalOpen(!modalOpen)
-   }
+   const [featured, setFeatured] = useState(null);
 
  
 
@@ -122,15 +120,46 @@ function App() {
         <Aboutme />
       </Section>
       <Section id='projects' className='pro-section'>
-          <div className='pro-grid'>
-            {projects.map((project) => (
-              <div key={project.id} onClick={() => { setModalOpen(true); setProject(project.id); }}>
+          <h2>PROJECTS</h2>
+          <div className="live-grid">
+            {liveProjects.map(item => (
+              <button key={item.url} type="button" style={{ backgroundColor: item.color }}
+                aria-label={item.title} onClick={() => setFeatured(item)}>
+                {item.detailId ? <img className="game-cover" src={item.image} alt="" /> : (
+                  <>
+                    <span className="monitor"><img src={item.image} alt="" /></span>
+                    <span className="cover-title"><small>{item.caption}</small>{item.title}</span>
+                  </>
+                )}
+              </button>
+            ))}
+          </div>
+          {featured && (
+            <ReactModal isOpen onRequestClose={() => setFeatured(null)} ariaHideApp={false}
+              contentLabel={featured.title} className="featured-detail" overlayClassName="featured-overlay">
+              <button className="featured-close" onClick={() => setFeatured(null)} aria-label="閉じる">×</button>
+              <img src={featured.image} alt="" />
+              <h2>{featured.title}</h2>
+              <p>{featured.description}</p>
+              <small>{featured.stack}</small>
+              <a href={featured.url} target="_blank" rel="noopener noreferrer">サイトを見る ↗</a>
+              {featured.detailId && (
+                <button onClick={() => { setProject(featured.detailId); setFeatured(null); setModalOpen(true); }}>
+                  制作時の画面を見る
+                </button>
+              )}
+            </ReactModal>
+          )}
+          <h2>ARCHIVE</h2>
+          <div className="pro-grid" role="group" aria-label="過去のプロジェクト">
+            {archivedProjects.map((project) => (
+              <button type="button" key={project.id} onClick={() => { setModalOpen(true); setProject(project.id); }}>
                 <img src={project.image} alt={project.title} />
-                <div>
-                  <p>{project.description}</p>
+                <span>
+                  <small>{project.description}</small>
                   <span>{project.title}</span>
-                </div>
-              </div>
+                </span>
+              </button>
             ))}
           </div>
         </Section>
